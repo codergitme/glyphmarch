@@ -13,6 +13,7 @@ struct Vec2 {
     double y = 0.0;
 
     constexpr Vec2() = default;
+    constexpr Vec2(double s) : x(s), y(s) {}
     constexpr Vec2(double x_, double y_) : x(x_), y(y_) {}
 
     constexpr Vec2 operator+(const Vec2& o) const { return {x + o.x, y + o.y}; }
