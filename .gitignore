@@ -1,0 +1,17 @@
+# Build directories
+build/
+bin/
+*.o
+*.a
+
+# Generated images (keep renders/*.ppm or *.png only if explicitly tracked)
+*.tmp
+out.ppm
+out.tga
+*.bmp
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*~
