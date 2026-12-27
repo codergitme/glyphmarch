@@ -50,16 +50,16 @@ Scene::Scene(SceneId id) : id_(id) {
             camera_.target = {0.0, 1.45, 0.0};
             camera_.fovDeg = 46.0;
 
-            sun_.direction = Vec3{-0.58, 0.34, -0.74}.normalized();
-            sun_.color = {1.0, 0.78, 0.52};
-            sun_.intensity = 3.1;
+            sun_.direction = Vec3{-0.58, 0.30, -0.76}.normalized();
+            sun_.color = {1.0, 0.72, 0.42};
+            sun_.intensity = 2.5;
             sun_.shadowSoftness = 14.0;
 
-            sky_.zenith = {0.05, 0.09, 0.24};
-            sky_.horizon = {0.98, 0.46, 0.24};
-            sky_.sunColor = {1.0, 0.90, 0.65};
-            sky_.fogColor = {0.58, 0.33, 0.26};
-            sky_.fogDensity = 0.016;
+            sky_.zenith = {0.03, 0.06, 0.18};
+            sky_.horizon = {0.92, 0.38, 0.18};
+            sky_.sunColor = {1.0, 0.85, 0.55};
+            sky_.fogColor = {0.34, 0.18, 0.18};
+            sky_.fogDensity = 0.014;
             sky_.sunSize = 0.9965;
             maxDistance_ = 95.0;
 
@@ -108,15 +108,15 @@ Scene::Scene(SceneId id) : id_(id) {
             camera_.fovDeg = 44.0;
 
             sun_.direction = Vec3{0.55, 0.72, 0.42}.normalized();
-            sun_.color = {1.0, 0.96, 0.90};
-            sun_.intensity = 2.6;
+            sun_.color = {1.0, 0.94, 0.86};
+            sun_.intensity = 1.65;
             sun_.shadowSoftness = 18.0;
 
-            sky_.zenith = {0.22, 0.30, 0.44};
-            sky_.horizon = {0.74, 0.78, 0.84};
-            sky_.sunColor = {1.0, 0.98, 0.92};
-            sky_.fogColor = {0.62, 0.67, 0.74};
-            sky_.fogDensity = 0.015;
+            sky_.zenith = {0.14, 0.20, 0.34};
+            sky_.horizon = {0.58, 0.63, 0.72};
+            sky_.sunColor = {1.0, 0.96, 0.88};
+            sky_.fogColor = {0.42, 0.48, 0.58};
+            sky_.fogDensity = 0.014;
             sky_.sunSize = 0.997;
             maxDistance_ = 75.0;
 
@@ -252,13 +252,13 @@ sdf::Hit Scene::mapCitadel(const Vec3& p) const {
     const double core = sdf::octahedron(cp, 0.62);
     res = sdf::Hit::nearest(res, {core, 3});
 
-    // Outer flanking monolith pillars forming a semicircular colonnade.
+    // Outer flanking monolith pillars forming a semicircular colonnade behind the sanctuary.
     double monoliths = 1e9;
     for (int i = 0; i < 6; ++i) {
-        const double angle = -2.2 + i * 0.88;
-        const double rad = 5.4;
-        const Vec3 center{std::sin(angle) * rad, 0.0, -std::cos(angle) * rad - 0.8};
-        const double height = 1.9 + 0.85 * std::sin(i * 1.7 + 0.5);
+        const double angle = -1.65 + i * 0.66;
+        const double rad = 6.2;
+        const Vec3 center{std::sin(angle) * rad, 0.0, -std::cos(angle) * rad - 1.2};
+        const double height = 2.0 + 0.75 * std::sin(i * 1.4 + 0.4);
         Vec3 mp = rotateY(p - center, angle);
         const double col = sdf::roundBox(mp - Vec3{0.0, height, 0.0}, {0.42, height, 0.42}, 0.06);
         const double notch = sdf::box(mp - Vec3{0.0, height * 1.25, 0.0}, {0.55, 0.14, 0.18});
